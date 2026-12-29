@@ -44,6 +44,8 @@ def validate(text):
         raise ValueError("excuse is longer than the gate allows")
     if not text.strip():
         raise ValueError("excuse must not be only white space")
+    if text != text.strip():
+        raise ValueError("excuse must not start or end with white space")
     if text.count(".") != 1:
         raise ValueError("excuse must hold exactly one full stop")
     if not text.endswith("."):
@@ -77,6 +79,8 @@ def write_entry(text, path):
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
         handle.write("\n")
+        handle.flush()
+        os.fsync(handle.fileno())
     os.chmod(path, 0o644)
 
 
